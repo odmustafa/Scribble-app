@@ -1,0 +1,48 @@
+[package]
+name = "step-recorder"
+version = "1.0.0"
+description = "Desktop step recorder and guide generator"
+authors = ["StepRecorder"]
+license = "MIT"
+repository = ""
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.5", features = ["dialog-all", "fs-all", "notification-all", "path-all", "shell-open", "system-tray"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.0", features = ["v4", "serde"] }
+rusqlite = { version = "0.30", features = ["bundled"] }
+image = "0.24"
+webp = "0.2"
+
+# Cross-platform screen capture
+xcap = "0.0.8"
+
+# Platform-specific dependencies for Windows
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.52", features = [
+    "Win32_Foundation",
+    "Win32_UI_Accessibility",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Threading",
+    "Win32_System_Com",
+] }
+uiautomation = "0.5"
+
+# Platform-specific dependencies for macOS
+[target.'cfg(target_os = "macos")'.dependencies]
+objc = "0.2"
+cocoa = "0.25"
+core-foundation = "0.9"
+core-graphics = "0.23"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

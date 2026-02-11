@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 16px;
+      background: #f9fafb;
+    }
+
+    .header {
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .status {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot.recording {
+      background: #ef4444;
+      animation: pulse 2s infinite;
+    }
+
+    .dot.idle {
+      background: #9ca3af;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .status-text {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .status-text.recording {
+      color: #ef4444;
+    }
+
+    .status-text.idle {
+      color: #6b7280;
+    }
+
+    .info {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-start {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-start:hover {
+      background: #dc2626;
+    }
+
+    .btn-stop {
+      background: #374151;
+      color: white;
+    }
+
+    .btn-stop:hover {
+      background: #1f2937;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .note {
+      margin-top: 12px;
+      padding: 8px;
+      background: #fef3c7;
+      border: 1px solid #fde047;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #92400e;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>StepRecorder</h1>
+    <p class="subtitle">Browser Companion</p>
+  </div>
+
+  <div class="status">
+    <div class="status-indicator">
+      <div class="dot" id="statusDot"></div>
+      <span class="status-text" id="statusText">Idle</span>
+    </div>
+    <div class="info" id="statusInfo">Not recording</div>
+  </div>
+
+  <button id="actionButton" class="btn-start">Start Recording</button>
+
+  <div class="note">
+    💡 This extension tracks browser interactions. Use the desktop app to record desktop actions.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
